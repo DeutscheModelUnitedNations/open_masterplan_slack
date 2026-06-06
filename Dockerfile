@@ -1,4 +1,4 @@
-FROM rhub/r-minimal@sha256:4d464d12989b9259186f1d05a96629a9a4757d4c033a3e8da8fd22d1926b826d
+FROM rhub/r-minimal@sha256:f17af8b07fce2802092cdbbeab7975116ac759ae0c714d1a357ffe65c257f984
 
 
 RUN apk update
