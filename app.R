@@ -944,7 +944,7 @@ server <- function(input, output, session) {
       #Kopfzeile nutzt den Namen aus dem Masterplan (unabhaengig vom Slack-Treffer)
       slack.message_head<-capture.output(write.table(c(paste0("Zeitplan für ", cur.recipient),paste0( "Tag: ",input$excel.sheet)),"",quote = FALSE, row.names = FALSE, na="-", sep="\t",append = TRUE, col.names = FALSE))
       slack.message_head<-paste0(slack.message_head,collapse = "\n")
-      slack.message_head<-paste0("\U0001F54A\uFE0F ", slack.message_head)
+      slack.message_head<-paste0("\U0001F427 ", slack.message_head)
       if (nrow(cur.col.relevant) == 0) {
         slack.message_head<-paste0(slack.message_head,
           "\nAgenda hat f\u00fcr dich heute nichts eingeplant. Genie\u00df die Pause!")
@@ -1164,16 +1164,16 @@ server <- function(input, output, session) {
         n.sent - length(errs), " wurden versendet.")
     } else if (cur.time > "23:00:00" || cur.time < "06:00:00") {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
-        " Zeitpl\u00e4ne zugestellt. Jetzt darfst du beruhigt ins Bett gehen :)")
+        "Herzlichen Gl\u00fcckwunsch, Agenda hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne verschickt. Jetzt darfst du beruhigt ins Bett gehen :)")
     } else if (cur.time > "20:00:00") {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
-        " Zeitpl\u00e4ne zugestellt. Jetzt hast du dir ein Bier verdient.")
+        "Herzlichen Gl\u00fcckwunsch, Agenda hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne verschickt. Jetzt hast du dir ein Bier verdient.")
     } else {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
-        " Zeitpl\u00e4ne zugestellt.")
+        "Herzlichen Gl\u00fcckwunsch, Agenda hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne verschickt.")
     }
   }
 
