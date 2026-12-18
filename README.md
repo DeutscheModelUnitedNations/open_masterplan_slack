@@ -1,5 +1,25 @@
 # TMK-Bot – Personalisierte Zeitpläne über Slack
 
+<p align="center">
+  <img src="www/mascot/duo.webp" width="420" alt="Agenda und Ping">
+</p>
+
+<p align="center">
+  <img src="www/mascot/agenda-avatar.webp" width="72" alt="Agenda">
+  <img src="www/mascot/ping-avatar.webp" width="72" alt="Ping">
+</p>
+
+**Agenda** 🐧 – Pinguin im Frack mit Bauhelm und Klemmbrett. Von ihr kommen
+die personalisierten Zeitpläne (dieser Bot).
+
+**Ping** 🕊️ – Brieftaube als Konferenz-Page. Gedacht für Erinnerungen und
+spontane Updates; noch nicht umgesetzt (eigene Slack-App mit eigenem Token und
+Profilbild).
+
+Alle Bilder liegen in `www/mascot/`. Die `*-avatar-slack.png` (512 px) sind für
+das Profilbild der Slack-App gedacht (Slack-App-Einstellungen →
+*Basic Information* → *Display Information*).
+
 Eine R-/Shiny-Anwendung für DMUN e.V., die aus einem zentralen **Masterplan**
 für jede Person einen **individuellen Zeitplan** erzeugt und ihn per
 Slack-Direktnachricht verschickt. Statt jeder/jedem Teilnehmenden manuell den
