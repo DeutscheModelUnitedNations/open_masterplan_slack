@@ -310,6 +310,23 @@ shiny::runApp("app.R")
 
 ---
 
+## Maskottchen: Agenda & Ping
+
+<p>
+  <img src="www/mascot/agenda-avatar.webp" width="96" alt="Agenda">
+  <img src="www/mascot/ping-avatar.webp" width="96" alt="Ping">
+  <img src="www/mascot/duo-avatar.webp" width="96" alt="Agenda und Ping">
+</p>
+
+- **Agenda** – Pinguin im Frack mit Bauhelm und Klemmbrett. Sie plant.
+- **Ping** – Brieftaube als Konferenz-Page. Ping stellt zu.
+
+Alle Bilder liegen in `www/mascot/`. Die `*-avatar-slack.png` (512 px) sind
+für das Profilbild der Slack-App gedacht (Slack-App-Einstellungen →
+*Basic Information* → *Display Information*).
+
+---
+
 ## Hinweise
 
 - **Erst testen:** Vor dem ersten echten Versand einer Konferenz einmal mit

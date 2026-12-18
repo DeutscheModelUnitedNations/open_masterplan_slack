@@ -291,6 +291,8 @@ ui <- page_sidebar(
     div(
       class = "d-flex align-items-center gap-3",
       img(src = "dmunlogo.png", height = "34px"),
+      img(src = "mascot/agenda-avatar.webp", height = "40px",
+          alt = "Agenda", title = "Agenda plant, Ping stellt zu"),
       div(
         div(class = "fw-bold", style = "font-size:1.15rem;line-height:1.1;",
             "TMK-Bot"),
@@ -942,6 +944,11 @@ server <- function(input, output, session) {
       #Kopfzeile nutzt den Namen aus dem Masterplan (unabhaengig vom Slack-Treffer)
       slack.message_head<-capture.output(write.table(c(paste0("Zeitplan für ", cur.recipient),paste0( "Tag: ",input$excel.sheet)),"",quote = FALSE, row.names = FALSE, na="-", sep="\t",append = TRUE, col.names = FALSE))
       slack.message_head<-paste0(slack.message_head,collapse = "\n")
+      slack.message_head<-paste0("\U0001F54A\uFE0F ", slack.message_head)
+      if (nrow(cur.col.relevant) == 0) {
+        slack.message_head<-paste0(slack.message_head,
+          "\nAgenda hat f\u00fcr dich heute nichts eingeplant. Genie\u00df die Pause!")
+      }
       slack.message_body<-capture.output(write.table(cur.message[,1:last.head.col.num],"",quote = FALSE, row.names = FALSE, na="-", sep="\t",append = TRUE, col.names = FALSE))
       slack.message_body<-paste0(slack.message_body,collapse = "\n")
       output.list[[cur.recipient]]<-list(
@@ -969,8 +976,11 @@ server <- function(input, output, session) {
   output$messages_ui <- renderUI({
     fl <- variables$final.list
     if (is_empty(fl)) {
-      return(div(class = "text-muted",
-                 "Noch keine Nachrichten erstellt. Datenquelle laden und auf \u201eNachrichten erstellen\u201c klicken."))
+      return(div(class = "text-muted text-center py-3",
+                 img(src = "mascot/duo.webp", alt = "Agenda und Ping",
+                     style = "max-width:320px;width:100%;"),
+                 div(class = "mt-2",
+                     "Noch keine Nachrichten erstellt. Datenquelle laden und auf \u201eNachrichten erstellen\u201c klicken \u2013 Agenda plant, Ping stellt zu.")))
     }
     all.users <- sort(unique(as.character(ws$user[, real_name])))
     cards <- lapply(seq_along(fl), function(i) {
@@ -1154,16 +1164,16 @@ server <- function(input, output, session) {
         n.sent - length(errs), " wurden versendet.")
     } else if (cur.time > "23:00:00" || cur.time < "06:00:00") {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, es wurden nun (", cur.time, ") ", n.sent,
-        " Nachrichten verschickt. Jetzt darfst du beruhigt ins Bett gehen :)")
+        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne zugestellt. Jetzt darfst du beruhigt ins Bett gehen :)")
     } else if (cur.time > "20:00:00") {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, es wurden nun (", cur.time, ") ", n.sent,
-        " Nachrichten verschickt. Jetzt hast du dir ein Bier verdient.")
+        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne zugestellt. Jetzt hast du dir ein Bier verdient.")
     } else {
       slack.output.message$msg <- paste0(
-        "Herzlichen Gl\u00fcckwunsch, es wurden nun (", cur.time, ") ", n.sent,
-        " Nachrichten verschickt.")
+        "Herzlichen Gl\u00fcckwunsch, Ping hat nun (", cur.time, ") ", n.sent,
+        " Zeitpl\u00e4ne zugestellt.")
     }
   }
 
